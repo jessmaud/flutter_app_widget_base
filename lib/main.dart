@@ -13,29 +13,66 @@ class MainApp extends StatelessWidget {
       home: Scaffold(
         body: Center(
           child: Column(
+            mainAxisAlignment:
+                MainAxisAlignment.center, // pour centrer verticalement
             children: [
-              Text('Hello World!'),
-              Text('Hello jesmina!'),
+              const Text('Hello World!'),
+              const Text('Hello Jesmina!'),
+
+              // --- Container stylé ---
               Container(
-                margin: EdgeInsets.all(20),
-                padding: EdgeInsets.all(16),
+                margin: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Colors.blueAccent,
-                  borderRadius: BorderRadiusDirectional.circular(12),
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(
-                  'boite stylsée avec le container',
+                child: const Text(
+                  'Boîte stylée avec le Container',
                   style: TextStyle(color: Colors.orange, fontSize: 20),
                 ),
               ),
+
+              // --- Stack superposée ---
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  Container(width: 200,height: 200,color: Colors.lightGreenAccent,),
-                  Icon(Icons.star,size: 87,color:Colors.amber),
-                  Text(
-                    'superposée',
+                  Container(
+                    width: 200,
+                    height: 200,
+                    color: Colors.lightGreenAccent,
+                  ),
+                  const Icon(Icons.star, size: 87, color: Colors.amber),
+                  const Text(
+                    'Superposée',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+
+              // --- Ligne d’icônes ---
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: const [
+                  Icon(Icons.home, color: Colors.red, size: 60),
+                  Icon(Icons.star, color: Colors.tealAccent, size: 60),
+                  Icon(
+                    Icons.settings,
+                    color: Colors.deepPurpleAccent,
+                    size: 60,
+                  ),
+                ],
+              ),
+
+              // --- Deuxième colonne (titre principal) ---
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: const [
+                  Text(
+                    'Titre principal',
+                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                   ),
                 ],
               ),
